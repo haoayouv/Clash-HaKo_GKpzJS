@@ -138,7 +138,13 @@ function main(config) {
     "unified-delay": true,
     "tcp-concurrent": true,
     "ipv6": true,
-
+  
+    // hosts
+    "hosts": {
+      "services.googleapis.cn": "services.googleapis.com"
+      "iosapps.itunes.apple.com": "iosapps.itunes.apple.com.download.ks-cdn.com"
+    },
+    
     "tun": {
       "enable": true,
       "stack": "gvisor",
@@ -153,6 +159,7 @@ function main(config) {
     "dns": {
       "enable": true,
       "respect-rules": true,
+      "use-hosts": true,
       "ipv6": true,
       "prefer-h3": false,
       "enhanced-mode": "fake-ip",
