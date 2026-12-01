@@ -139,7 +139,7 @@ function main(config) {
     "tcp-concurrent": true,
     "ipv6": true,
   
-    // hosts
+    // hosts映射
     "hosts": {
       "services.googleapis.cn": "services.googleapis.com",
       "iosapps.itunes.apple.com": "iosapps.itunes.apple.com.download.ks-cdn.com"
