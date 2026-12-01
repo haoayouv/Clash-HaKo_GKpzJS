@@ -142,7 +142,6 @@ function main(config) {
     // hosts
     "hosts": {
       "services.googleapis.cn": "services.googleapis.com"
-      "iosapps.itunes.apple.com": "iosapps.itunes.apple.com.download.ks-cdn.com"
     },
     
     "tun": {
