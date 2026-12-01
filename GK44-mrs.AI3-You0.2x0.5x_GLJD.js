@@ -141,7 +141,10 @@ function main(config) {
   
     // hosts映射
     "hosts": {
+    
+    // 谷歌商店  解决无法下载的问题
       "services.googleapis.cn": "services.googleapis.com",
+    // App Store 下载请求解析 金山CDN
       "iosapps.itunes.apple.com": "iosapps.itunes.apple.com.download.ks-cdn.com"
     },
     
