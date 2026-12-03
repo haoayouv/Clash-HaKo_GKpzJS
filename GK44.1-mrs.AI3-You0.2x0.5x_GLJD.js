@@ -480,7 +480,7 @@ function main(config) {
   fixed["proxy-groups"].push({
     "name": "Signal",
     "type": "select",
-    "icon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Apple_Messages.png",
+    "icon": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/Category_Networking.png",
     "proxies": [
       
       "🔘 PROXY-Gate",
