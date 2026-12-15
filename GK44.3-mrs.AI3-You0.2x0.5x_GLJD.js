@@ -137,6 +137,7 @@ function main(config) {
     "external-controller": "127.0.0.1:9090",
     "unified-delay": true,
     "tcp-concurrent": true,
+    //下方IPv6可根据需求调整为true
     "ipv6": true,
   
     // hosts映射
@@ -165,6 +166,7 @@ function main(config) {
       "respect-rules": true,
       "use-hosts": true,
       "ipv6": true,
+      //上下两处可根据需要调整为true
       "prefer-h3": false,
       "enhanced-mode": "fake-ip",
       "fake-ip-range": "198.18.0.1/16",
@@ -179,7 +181,16 @@ function main(config) {
         "https://dns.cloudflare.com/dns-query",
         "https://dns.quad9.net/dns-query"
       ],
-
+      
+      //下方可根据需要设置节点域名专用DNS
+      //部分机场会要求私有DNS解析节点域名
+      //配置机场私有DNS时删除 null, 并按以下格式书写。
+      /*
+      "proxy-server-nameserver-policy": {
+        "+.你的机场节点域名.com": "https://机场指定DNS/dns-query",
+        "+.你的节点域名.net": "tls://机场指定DNS:853"
+      },
+      */
       "proxy-server-nameserver-policy": null,
 
       "proxy-server-nameserver": [
