@@ -137,7 +137,6 @@ function main(config) {
     "external-controller": "127.0.0.1:9090",
     "unified-delay": true,
     "tcp-concurrent": true,
-    //下方IPv6可根据需求调整为true
     "ipv6": true,
   
     // hosts映射
@@ -156,8 +155,7 @@ function main(config) {
       "auto-detect-interface": true,
       "strict-route": true,
       "dns-hijack": [
-        "any:53",
-        "tcp://any:53"
+        "any:53"
       ]
     },
 
@@ -166,7 +164,6 @@ function main(config) {
       "respect-rules": true,
       "use-hosts": true,
       "ipv6": true,
-      //上下两处可根据需要调整为true
       "prefer-h3": false,
       "enhanced-mode": "fake-ip",
       "fake-ip-range": "198.18.0.1/16",
@@ -181,16 +178,7 @@ function main(config) {
         "https://dns.cloudflare.com/dns-query",
         "https://dns.quad9.net/dns-query"
       ],
-      
-      //下方可根据需要设置节点域名专用DNS
-      //部分机场会要求私有DNS解析节点域名
-      //配置机场私有DNS时删除 null, 并按以下格式书写。
-      /*
-      "proxy-server-nameserver-policy": {
-        "+.你的机场节点域名.com": "https://机场指定DNS/dns-query",
-        "+.你的节点域名.net": "tls://机场指定DNS:853"
-      },
-      */
+
       "proxy-server-nameserver-policy": null,
 
       "proxy-server-nameserver": [
@@ -274,13 +262,7 @@ function main(config) {
           "120.53.53.53"
         ],
 
-       "rule-set:ByteDance_CN_Domain": [
-          "https://dns.alidns.com/dns-query",
-          "https://doh.pub/dns-query"
-        ]
-      }, 
-       
-       "rule-set:ChinaMax_Domain": [
+        "rule-set:ChinaMax_Domain": [
           "https://dns.alidns.com/dns-query",
           "https://doh.pub/dns-query"
         ]
@@ -309,7 +291,6 @@ function main(config) {
       },
 
       "fake-ip-filter": [
-        "ByteDance_CN_Domain",
         "rule-set:ChinaMax_Domain",
         "*.lan",
         "*.local",
@@ -1407,6 +1388,7 @@ function main(config) {
     "DOMAIN-SUFFIX,push.apple.com,Apple Push",
     "DOMAIN-KEYWORD,push-apple.com.akadns.net,Apple Push",
     "DOMAIN-KEYWORD,apple.com.edgekey.net,Apple Push",
+    "DOMAIN-KEYWORD,push.apple,Apple Push",
     
     "IP-CIDR,17.249.0.0/16,Apple Push,no-resolve",
     "IP-CIDR,17.252.0.0/16,Apple Push,no-resolve",
@@ -1420,8 +1402,9 @@ function main(config) {
     "IP-CIDR6,2a01:b740:a42::/48,Apple Push,no-resolve",
 
     //下方为广告/隐私规则集误拦截的规则
+    "DOMAIN,hatch.metaaivm.com,Meta",
+    "DOMAIN-SUFFIX,ilce.alicdn.com,DIRECT",
     "DOMAIN-SUFFIX,geminiweb-pa.clients6.google.com,AI3",
-    
     //下方为各类规则集误匹配规则
 
     
@@ -1520,7 +1503,9 @@ function main(config) {
     "DOMAIN,rum.browser-intake-datadoghq.com,AI3",
     "DOMAIN,challenges.cloudflare.com,AI3",
     "DOMAIN-KEYWORD,openai,AI3",
-    
+    "IP-CIDR,64.23.132.171/32,AI3",
+    "IP-ASN,20473,AI3",
+
     // Google Gemini
     "RULE-SET,Gemini,AI3",
     "DOMAIN-SUFFIX,gemini.googleusercontent.com,AI3",
@@ -1567,6 +1552,7 @@ function main(config) {
     // GitHub
     "RULE-SET,GitHub_Domain,Github",
     "DOMAIN-SUFFIX,github.com,Github",
+    "DOMAIN-SUFFIX,raw.githubusercontent.com,Github",
 
     // Microsoft / Copilot
     "DOMAIN,res.public.onecdn.static.microsoft,Microsoft",
@@ -1592,6 +1578,7 @@ function main(config) {
 
     // Google
     "RULE-SET,Google_Domain,Google",
+    "DOMAIN-KEYWORD,google,Google",
     "DOMAIN-SUFFIX,googleapis.com,Google",
 
     // X
@@ -1612,17 +1599,10 @@ function main(config) {
     "IP-CIDR,91.108.16.0/22,Telegram,no-resolve",
     "IP-CIDR,91.108.20.0/22,Telegram,no-resolve",
     "IP-CIDR,91.108.56.0/22,Telegram,no-resolve",
-    "IP-CIDR,91.105.192.0/23,Telegram,no-resolve",
     "IP-CIDR,149.154.160.0/20,Telegram,no-resolve",
-    "IP-CIDR,185.76.151.0/24,Telegram,no-resolve",
     "IP-CIDR6,2001:b28:f23d::/48,Telegram,no-resolve",
     "IP-CIDR6,2001:b28:f23f::/48,Telegram,no-resolve",
-    "IP-CIDR6,2001:b28:f23c::/48,Telegram,no-resolve",
     "IP-CIDR6,2001:67c:4e8::/48,Telegram,no-resolve",
-    "IP-CIDR6,2a0a:f280::/32,Telegram,no-resolve",
-    "IP-ASN,62041,Telegram",
-    "IP-ASN,62014,Telegram",
-    "IP-ASN,59930,Telegram",
 
     // Speedtest
     "DOMAIN-SUFFIX,speedtest.net,Speedtest",
@@ -1634,7 +1614,6 @@ function main(config) {
 
     // 中国大陆
     //"GEOSITE,CN,DIRECT",
-    "RULE-SET,ByteDance_CN_Domain,DIRECT",
     "RULE-SET,ChinaMax_Domain,DIRECT",
     "GEOIP,CN,DIRECT,no-resolve",
 
@@ -1719,14 +1698,6 @@ function main(config) {
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/mrs/BanProgramAD_ip.mrs"
     },
 
-    "ChinaMax_Domain": {
-      "type": "http",
-      "behavior": "domain",
-      "format": "mrs",
-      "interval": 86400,
-      "url": "https://raw.githubusercontent.com/kiki-rgb-00/kiki/main/MRS/ChinaMax_Domain.mrs"
-    },
-    
     "Apple_Domain": {
       "type": "http",
       "behavior": "domain",
@@ -1740,6 +1711,14 @@ function main(config) {
       "format": "mrs",
       "interval": 86400,
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/icloud.mrs"
+    },
+
+    "ChinaMax_Domain": {
+      "type": "http",
+      "behavior": "domain",
+      "format": "mrs",
+      "interval": 86400,
+      "url": "https://raw.githubusercontent.com/kiki-rgb-00/kiki/main/MRS/ChinaMax_Domain.mrs"
     },
 
     "OpenAI_Domain": {
@@ -1910,14 +1889,6 @@ function main(config) {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.mrs"
     },
 
-    "ByteDance_CN_Domain": {
-      "type": "http",
-      "behavior": "domain",
-      "format": "mrs",
-      "interval": 86400,
-      "url": "https://raw.githubusercontent.com/kiki-rgb-00/kiki/refs/heads/main/MRS/ByteDance_CN_Domain.mrs"
-    },
-    
     "Emby": {
       "type": "http",
       "behavior": "domain",
