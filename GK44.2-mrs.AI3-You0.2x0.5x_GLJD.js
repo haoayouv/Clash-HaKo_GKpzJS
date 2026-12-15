@@ -274,7 +274,7 @@ function main(config) {
           "120.53.53.53"
         ],
 
-       "ByteDance_CN_Domain": [
+       "rule-set:ByteDance_CN_Domain": [
           "https://dns.alidns.com/dns-query",
           "https://doh.pub/dns-query"
         ]
