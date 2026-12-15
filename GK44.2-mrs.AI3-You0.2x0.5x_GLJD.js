@@ -262,6 +262,11 @@ function main(config) {
           "120.53.53.53"
         ],
 
+        "rule-set:ByteDance_CN_Domain": [
+          "https://dns.alidns.com/dns-query",
+          "https://doh.pub/dns-query"
+        ] 
+       
         "rule-set:ChinaMax_Domain": [
           "https://dns.alidns.com/dns-query",
           "https://doh.pub/dns-query"
@@ -291,6 +296,7 @@ function main(config) {
       },
 
       "fake-ip-filter": [
+        "rule-set:ByteDance_CN_Domain",
         "rule-set:ChinaMax_Domain",
         "*.lan",
         "*.local",
@@ -1614,6 +1620,7 @@ function main(config) {
 
     // 中国大陆
     //"GEOSITE,CN,DIRECT",
+    "RULE-SET,ByteDance_CN_Domain,DIRECT",
     "RULE-SET,ChinaMax_Domain,DIRECT",
     "GEOIP,CN,DIRECT,no-resolve",
 
@@ -1889,6 +1896,14 @@ function main(config) {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.mrs"
     },
 
+    "ByteDance_CN_Domain": {
+      "type": "http",
+      "behavior": "domain",
+      "format": "mrs",
+      "interval": 86400,
+      "url": "https://raw.githubusercontent.com/kiki-rgb-00/kiki/refs/heads/main/MRS/ByteDance_CN_Domain.mrs"
+    },
+    
     "Emby": {
       "type": "http",
       "behavior": "domain",
