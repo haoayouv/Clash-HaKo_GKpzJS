@@ -155,7 +155,8 @@ function main(config) {
       "auto-detect-interface": true,
       "strict-route": true,
       "dns-hijack": [
-        "any:53"
+        "any:53",
+        "tcp://any:53"
       ]
     },
 
@@ -1407,7 +1408,7 @@ function main(config) {
     "IP-CIDR6,2a01:b740:a42::/48,Apple Push,no-resolve",
 
     //下方为广告规则集误拦截的规则
-    "DOMAIN-SUFFIX,geminiweb-pa.clients6.google.com,Gemini",
+    "DOMAIN-SUFFIX,geminiweb-pa.clients6.google.com,AI3",
 
     //下方为各类规则集误匹配规则
 
