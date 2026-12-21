@@ -25,7 +25,7 @@
  * 3. 全局自动与故障切换
  *    PROXY-Gate：统一出口。
  *    All-Nodes：手动选择全部可用节点。
- *    Global-Auto：跨地区自动测速。
+ *    Global-Auto：跨地区智能优选。
  *    Global-Fallback：跨地区故障切换。
  *    APNs-Fallback：Apple Push 地区故障切换。
  *
@@ -49,18 +49,18 @@
  * 【策略组使用】
  *
  * 日常使用：通过 PROXY-Gate 统一选择代理出口。
- * 指定地区：选择对应地区的 Auto 策略组。
- * 全局自动：选择 Global-Auto。
+ * 指定地区：选择对应地区的 Smart 策略组。
+ * 全局自动：选择 Global-Smart。
  * 故障切换：选择 Global-Fallback。
  * 手动选节点：通过 All-Nodes 选择具体节点。
  * 直连：选择 DIRECT。
  * ------------------------------------------------------------
  * 【注意事项】
  *
- * 1. 地区 Auto 组根据节点名称识别，需要包含可识别的
+ * 1. 地区 Smart 组根据节点名称识别，需要包含可识别的
  *    国家或地区缩写、英文名称、中文名称或国旗标识。
  *
- * 2. 未识别到节点的地区不会生成对应的 Auto 策略组。
+ * 2. 未识别到节点的地区不会生成对应的 Smart 策略组。
  *
  * 3. Hako 会将当前选中的多个节点来源合并到 config.proxies，
  *    本脚本直接读取合并后的节点池，不依赖任何
@@ -342,8 +342,8 @@ function main(config) {
   // ============================================================
   // 1. 主策略组
   //
-  // Auto 组故意不在这里生成。
-  // Auto 会在所有普通服务策略组之后生成。
+  // Smart 组故意不在这里生成。
+  // Smart 会在所有普通服务策略组之后生成。
   // ============================================================
 
   fixed["proxy-groups"].push(
@@ -381,7 +381,7 @@ function main(config) {
   // 2. 普通服务策略组
   //
   // 这里暂时只放 All-Nodes / PROXY-Gate / DIRECT。
-  // 后面检测完节点地区后，再把实际存在的 Auto 组插入。
+  // 后面检测完节点地区后，再把实际存在的 Smart 组插入。
   //
   // ============================================================
 
@@ -676,7 +676,7 @@ function main(config) {
   });
 
   fixed["proxy-groups"].push({
-    name: "🌍 Global-Auto",
+    name: "🌍 Global-Smart",
     type: "smart",
     proxies: [],
     icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png"
@@ -688,7 +688,7 @@ function main(config) {
   // 直接读取 Hako 合并后的完整 config.proxies。
   //
   //
-  // 所有 Auto 组统一使用 Auto.png 图标。
+  // 所有 Smart 组统一使用 Auto.png 图标。
   // ============================================================
 
   const regionGroups = [
@@ -1239,9 +1239,9 @@ function main(config) {
   name => region.filter.test(name)
   );
 
-    const autoName = region.name + "-Auto";
+    const autoName = region.name + "-Smart";
 
-    // 只要有 1 个及以上节点，就生成该地区 Auto组
+    // 只要有 1 个及以上节点，就生成该地区 Smart组
     if (matched.length < 1) {
       return;
     }
@@ -1263,9 +1263,9 @@ function main(config) {
   // 🔘 PROXY-Gate
   // 🖥️ All-Nodes
   // 🌍 Global-Fallback
-  // 🌍 Global-Auto
-  // 🇺🇸 US-Auto
-  // 🇸🇬 SG-Auto
+  // 🌍 Global-Smart
+  // 🇺🇸 US-Smart
+  // 🇸🇬 SG-Smart
   // ...
   // PROXY-Gate
   // DIRECT
@@ -1279,7 +1279,7 @@ function main(config) {
       ? [
           "🖥️ All-Nodes",
           "🌍 Global-Fallback",
-          "🌍 Global-Auto"
+          "🌍 Global-Smart"
          ]
       : []),
     ...existingRegionalAutos,
@@ -1323,9 +1323,9 @@ function main(config) {
   // 顺序固定为：
   //
   // 🌍 Global-Fallback
-  // 🌍 Global-Auto
-  // 🇺🇸 US-Auto
-  // 🇸🇬 SG-Auto
+  // 🌍 Global-Smart
+  // 🇺🇸 US-Smart
+  // 🇸🇬 SG-Smart
   // ...
   // 🖥️ All-Nodes
   // DIRECT
@@ -1340,7 +1340,7 @@ function main(config) {
       "🌍 Global-Fallback",
       ...(existingRegionalAutos.length
         ? [
-            "🌍 Global-Auto",
+            "🌍 Global-Smart",
            ]
         : []),
       ...existingRegionalAutos,
@@ -1350,21 +1350,21 @@ function main(config) {
   }
 
   // ============================================================
-  // 7. Global-Fallback / Global-Auto
+  // 7. Global-Fallback / Global-Smart
   //
-  // 两个组均引用所有实际生成的地区 Auto。
+  // 两个组均引用所有实际生成的地区 Smart。
   //
   // Global-Fallback：跨地区故障转移
-  // Global-Auto：跨地区自动测速，选择最快地区
+  // Global-Smart：跨地区智能优选，选择最快地区
   // ============================================================
 
-  // 更新 Fallback / Auto 组的地区节点引用
+  // 更新 Fallback / Smart 组的地区节点引用
   // ============================================================
 
   const fallbackNames = [
     "APNs-Fallback",
     "🌍 Global-Fallback",
-    "🌍 Global-Auto"
+    "🌍 Global-Smart"
   ];
 
   fixed["proxy-groups"].forEach(group => {
