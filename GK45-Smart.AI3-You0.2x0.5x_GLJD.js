@@ -318,11 +318,6 @@ function main(config) {
         "*.msidentity.com",
         "captive.apple.com",
         "*.push.apple.com",
-        "stun.*",
-        "+.stun.*.*",
-        "+.stun.*.*.*",
-        "+.stun.*.*.*.*",
-        "+.stun.*.*.*.*.*",
         "speedtest.net"
       ]
     },
