@@ -318,11 +318,6 @@ function main(config) {
         "*.msidentity.com",
         "captive.apple.com",
         "*.push.apple.com",
-        "stun.*",
-        "+.stun.*.*",
-        "+.stun.*.*.*",
-        "+.stun.*.*.*.*",
-        "+.stun.*.*.*.*.*",
         "speedtest.net"
       ]
     },
@@ -1633,8 +1628,8 @@ function main(config) {
 
     // 中国大陆
     //"GEOSITE,CN,DIRECT",
-    "RULE-SET,ByteDance_CN_Domain,DIRECT",
-    "RULE-SET,ChinaMax_Domain,DIRECT",
+    "RULE-SET,ByteDance_CN_Domain,DIRECT,no-resolve",
+    "RULE-SET,ChinaMax_Domain,DIRECT,no-resolve",
     "GEOIP,CN,DIRECT,no-resolve",
 
     // 最终兜底
