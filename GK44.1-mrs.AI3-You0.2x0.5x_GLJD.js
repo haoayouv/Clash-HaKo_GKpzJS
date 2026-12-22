@@ -1614,7 +1614,7 @@ function main(config) {
 
     // 中国大陆
     //"GEOSITE,CN,DIRECT",
-    "RULE-SET,ChinaMax_Domain,DIRECT,no-resolve",
+    "RULE-SET,ChinaMax_Domain,DIRECT",
     "GEOIP,CN,DIRECT,no-resolve",
 
     // 最终兜底
