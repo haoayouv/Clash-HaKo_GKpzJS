@@ -688,26 +688,12 @@ function main(config) {
 
   const regionGroups = [
     {
-      key: "02x",
-      name: "0️⃣2️⃣ 0.20",
-      filter: /0\.20x|0\.2x/i,
-      icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/x0.2.png"
-    },
-
-    {
-      key: "05x",
-      name: "0️⃣5️⃣ 0.50x",
-      filter: /0\.50x|0\.5x/i,
-      icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/x0.5.png"
-    },
-    
-    {
-      key: "US_02",
-      name: "🇺🇸 US 0.20x",
-      filter: /(?=.*([\[]US[\]]|^US$|USA|United[ _-]?States|\bUS\b|美国|美國|🇺🇸))(?=.*(?:0.20x|0.2x))/i,
+      key: "JP_02",
+      name: "🇯🇵 JP 0.20x",
+      filter: /(?=.*([\[]JP[\]]|^JP$|Japan|\bJP\b|日本|东京|大阪|🇯🇵))(?=.*(?:0.20x|0.2x))/i,
       icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png"
     },
-
+    
     {
       key: "SG_02",
       name: "🇸🇬 SG 0.20x",
@@ -721,18 +707,18 @@ function main(config) {
       filter: /(?=.*([\[]HK[\]]|^HK$|Hong[ _-]?Kong|\bHK\b|香港|🇭🇰))(?=.*(?:0.20x|0.2x))/i,
       icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png"
     },
+    
+    {
+      key: "US_02",
+      name: "🇺🇸 US 0.20x",
+      filter: /(?=.*([\[]US[\]]|^US$|USA|United[ _-]?States|\bUS\b|美国|美國|🇺🇸))(?=.*(?:0.20x|0.2x))/i,
+      icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png"
+    },
 
     {
       key: "MO_02",
       name: "🇲🇴 MO 0.20x",
       filter: /(?=.*([\[]MO[\]]|^MO$|Macau|Macao|\bMO\b|澳门|澳門|🇲🇴))(?=.*(?:0.20x|0.2x))/i,
-      icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png"
-    },
-
-    {
-      key: "JP_02",
-      name: "🇯🇵 JP 0.20x",
-      filter: /(?=.*([\[]JP[\]]|^JP$|Japan|\bJP\b|日本|东京|大阪|🇯🇵))(?=.*(?:0.20x|0.2x))/i,
       icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png"
     },
 
@@ -877,12 +863,12 @@ function main(config) {
     },
 
     {
-      key: "US_05",
-      name: "🇺🇸 US 0.50x",
-      filter: /(?=.*([\[]US[\]]|^US$|USA|United[ _-]?States|\bUS\b|美国|美國|🇺🇸))(?=.*(?:0.50x|0.5x))/i,
+      key: "JP_05",
+      name: "🇯🇵 JP 0.50x",
+      filter: /(?=.*([\[]JP[\]]|^JP$|Japan|\bJP\b|日本|东京|大阪|🇯🇵))(?=.*(?:0.50x|0.5x))/i,
       icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png"
     },
-
+    
     {
       key: "SG_05",
       name: "🇸🇬 SG 0.50x",
@@ -896,18 +882,18 @@ function main(config) {
       filter: /(?=.*([\[]HK[\]]|^HK$|Hong[ _-]?Kong|\bHK\b|香港|🇭🇰))(?=.*(?:0.50x|0.5x))/i,
       icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png"
     },
+    
+    {
+      key: "US_05",
+      name: "🇺🇸 US 0.50x",
+      filter: /(?=.*([\[]US[\]]|^US$|USA|United[ _-]?States|\bUS\b|美国|美國|🇺🇸))(?=.*(?:0.50x|0.5x))/i,
+      icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png"
+    },
 
     {
       key: "MO_05",
       name: "🇲🇴 MO 0.50x",
       filter: /(?=.*([\[]MO[\]]|^MO$|Macau|Macao|\bMO\b|澳门|澳門|🇲🇴))(?=.*(?:0.50x|0.5x))/i,
-      icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png"
-    },
-
-    {
-      key: "JP_05",
-      name: "🇯🇵 JP 0.50x",
-      filter: /(?=.*([\[]JP[\]]|^JP$|Japan|\bJP\b|日本|东京|大阪|🇯🇵))(?=.*(?:0.50x|0.5x))/i,
       icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png"
     },
 
@@ -1052,12 +1038,12 @@ function main(config) {
     },
 
     {
-      key: "US",
-      name: "🇺🇸 US",
-      filter: /([\[]US[\]]|^US$|USA|United[ _-]?States|\bUS\b|美国|美國|🇺🇸)/i,
+      key: "JP",
+      name: "🇯🇵 JP",
+      filter: /([\[]JP[\]]|^JP$|Japan|\bJP\b|日本|东京|大阪|🇯🇵)/i,
       icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png"
     },
-
+    
     {
       key: "SG",
       name: "🇸🇬 SG",
@@ -1071,18 +1057,18 @@ function main(config) {
       filter: /([\[]HK[\]]|^HK$|Hong[ _-]?Kong|\bHK\b|香港|🇭🇰)/i,
       icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png"
     },
+    
+    {
+      key: "US",
+      name: "🇺🇸 US",
+      filter: /([\[]US[\]]|^US$|USA|United[ _-]?States|\bUS\b|美国|美國|🇺🇸)/i,
+      icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png"
+    },
 
     {
       key: "MO",
       name: "🇲🇴 MO",
       filter: /([\[]MO[\]]|^MO$|Macau|Macao|\bMO\b|澳门|澳門|🇲🇴)/i,
-      icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png"
-    },
-
-    {
-      key: "JP",
-      name: "🇯🇵 JP",
-      filter: /([\[]JP[\]]|^JP$|Japan|\bJP\b|日本|东京|大阪|🇯🇵)/i,
       icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png"
     },
 
@@ -1224,6 +1210,20 @@ function main(config) {
       name: "🇲🇾 MY",
       filter: /([\[]MY[\]]|^MY$|Malaysia|Malaysian|\bMY\b|马来西亚|馬來西亞|吉隆坡|🇲🇾)/i,
       icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png"
+    },
+
+    {
+      key: "02x",
+      name: "0️⃣2️⃣ 0.20",
+      filter: /0\.20x|0\.2x/i,
+      icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/x0.2.png"
+    },
+
+    {
+      key: "05x",
+      name: "0️⃣5️⃣ 0.50x",
+      filter: /0\.50x|0\.5x/i,
+      icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/x0.5.png"
     }
   ];
 
@@ -1259,7 +1259,7 @@ function main(config) {
   // 🖥️ All-Nodes
   // 🌍 Global-Fallback
   // 🌍 Global-Smart
-  // 🇺🇸 US-Smart
+  // 🇯🇵 JP-Smart
   // 🇸🇬 SG-Smart
   // ...
   // PROXY-Gate
@@ -1319,7 +1319,7 @@ function main(config) {
   //
   // 🌍 Global-Fallback
   // 🌍 Global-Smart
-  // 🇺🇸 US-Smart
+  // 🇯🇵 JP-Smart
   // 🇸🇬 SG-Smart
   // ...
   // 🖥️ All-Nodes
