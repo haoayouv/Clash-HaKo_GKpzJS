@@ -1213,7 +1213,7 @@ function main(config) {
       name: "🇲🇾 MY",
       filter: /([\[]MY[\]]|^MY$|Malaysia|Malaysian|\bMY\b|马来西亚|馬來西亞|吉隆坡|🇲🇾)/i,
       icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png"
-    }
+    },
 
     {
       key: "02x",
