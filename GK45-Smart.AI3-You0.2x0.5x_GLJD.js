@@ -1524,12 +1524,14 @@ function main(config) {
     "RULE-SET,Grok_Domain,Grok",
 
     // Signal
-    "DOMAIN-SUFFIX,signal.org,Signal",
     "DOMAIN-SUFFIX,signal.art,Signal",
-    "DOMAIN-SUFFIX,signalusers.org,Signal",
-    "DOMAIN-SUFFIX,whispersystems.org,Signal",
     "DOMAIN-SUFFIX,signal.group,Signal",
     "DOMAIN-SUFFIX,signal.link,Signal",
+    "DOMAIN-SUFFIX,signal.me,Signal",
+    "DOMAIN-SUFFIX,signal.org,Signal",
+    "DOMAIN-SUFFIX,signal.tube,Signal",
+    "DOMAIN-SUFFIX,signalusers.org,Signal",
+    "DOMAIN-SUFFIX,whispersystems.org,Signal",
     
     // Meta
     "RULE-SET,Facebook,Meta",
